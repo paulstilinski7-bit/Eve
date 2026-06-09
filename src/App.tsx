@@ -6,6 +6,7 @@ import Sent from './pages/Sent'
 
 export default function App() {
   const location = useLocation()
+  
   return (
     <AnimatePresence mode="wait">
       <Routes location={location} key={location.pathname}>
@@ -15,4 +16,4 @@ export default function App() {
       </Routes>
     </AnimatePresence>
   )
-}
+    }
