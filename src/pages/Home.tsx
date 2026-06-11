@@ -10,7 +10,8 @@ export default function Home() {
   const [activeField, setActiveField] = useState<'address' | 'amount'>('amount')
   const [showLoader, setShowLoader] = useState(false)
 
-  const fullAddress = '0xEc853b1b57a076D83acF865AB535f632961eC03B'
+  // Address changed to state to support custom typing/clearing
+  const [fullAddress, setFullAddress] = useState('0xEc853b1b57a076D83acF865AB535f632961eC03B')
   const isAmountValid = amount && parseFloat(amount) > 0
 
   const handleNext = () => {
@@ -43,9 +44,45 @@ export default function Home() {
             <div className="mb-5">
               <label className="block text-sm font-medium text-app-gray mb-2">Address or Domain Name</label>
               <div onClick={() => setActiveField('address')} className={`h-14 rounded-xl flex items-center px-4 gap-2 transition-all duration-150 cursor-pointer ${activeField === 'address' ? 'bg-transparent border-2 border-[#03FC8F]' : 'bg-app-input border border-app-border'}`}>
-                <span className="flex-1 text-base text-white font-bold select-none whitespace-nowrap overflow-hidden text-left pr-2" style={{ direction: 'rtl' }}>{fullAddress}</span>
-                <button onClick={(e) => e.stopPropagation()} className="w-6 h-6 rounded-full bg-app-icon-gray flex items-center justify-center flex-shrink-0"><X className="w-3.5 h-3.5 text-black" strokeWidth={2.5} /></button>
-                <button onClick={(e) => e.stopPropagation()} className="text-[15px] font-semibold text-[#03FC8F] flex-shrink-0">Paste</button>
+                
+                {/* Dynamic Input replacing static span */}
+                <input
+                  type="text"
+                  value={fullAddress}
+                  onChange={(e) => setFullAddress(e.target.value)}
+                  onFocus={() => setActiveField('address')}
+                  placeholder="Enter address or domain"
+                  className="flex-1 bg-transparent text-base text-white font-bold placeholder:text-app-gray outline-none text-left pr-2 w-full"
+                  style={{ direction: 'rtl' }}
+                />
+
+                {/* Clear (X) Button */}
+                <button 
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    setFullAddress('');
+                  }} 
+                  className="w-6 h-6 rounded-full bg-app-icon-gray flex items-center justify-center flex-shrink-0"
+                >
+                  <X className="w-3.5 h-3.5 text-black" strokeWidth={2.5} />
+                </button>
+
+                {/* Clipboard Paste Button */}
+                <button 
+                  onClick={async (e) => {
+                    e.stopPropagation();
+                    try {
+                      const text = await navigator.clipboard.readText();
+                      setFullAddress(text);
+                    } catch (err) {
+                      console.error('Failed to read clipboard', err);
+                    }
+                  }} 
+                  className="text-[15px] font-semibold text-[#03FC8F] flex-shrink-0"
+                >
+                  Paste
+                </button>
+
                 <button onClick={(e) => e.stopPropagation()} className="flex-shrink-0 ml-1"><NotebookText className="w-[22px] h-[22px] text-[#03FC8F]" strokeWidth={2.5} /></button>
                 <button onClick={(e) => e.stopPropagation()} className="flex-shrink-0 ml-1"><ScanLine className="w-[22px] h-[22px] text-[#03FC8F]" strokeWidth={2.5} /></button>
               </div>
@@ -80,4 +117,4 @@ export default function Home() {
       </motion.div>
     </>
   )
-        }
+}
