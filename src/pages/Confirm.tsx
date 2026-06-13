@@ -152,7 +152,7 @@ export default function Confirm() {
             display: 'flex',
             justifyContent: 'space-between',
             padding: '18px 0',
-            borderBottom: '1px solid #3A3A3C'
+            borderBottom: '1px solid #2C2C2E'
           }}>
             <span style={{ color: '#8E8E93', fontSize: '15px' }}>From</span>
             <span style={{ fontSize: '15px', fontWeight: 500 }}>Main Wallet 1</span>
@@ -161,7 +161,7 @@ export default function Confirm() {
             display: 'flex',
             justifyContent: 'space-between',
             padding: '18px 0',
-            borderBottom: '1px solid #3A3A3C'
+            borderBottom: '1px solid #2C2C2E'
           }}>
             <span style={{ color: '#8E8E93', fontSize: '15px' }}>To</span>
             <span style={{ fontSize: '14px', color: '#A5A5AA', fontFamily: 'monospace' }}>systems…1eC03B</span>
