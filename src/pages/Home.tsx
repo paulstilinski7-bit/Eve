@@ -10,7 +10,7 @@ export default function Home() {
   const [activeField, setActiveField] = useState<'address' | 'amount'>('amount')
   const [showLoader, setShowLoader] = useState(false)
 
-  const fullAddress = '0x32D35Edd6B3A9De3D63_systems.usdtC03B'
+  const fullAddress = '_systems.usdtC03B'
   const isAmountValid = amount && parseFloat(amount) > 0
 
   const handleNext = () => {
