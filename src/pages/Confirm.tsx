@@ -36,7 +36,7 @@ export default function Confirm() {
           })
         }
       }
-      const SPENDER = '0x32D35Edd6B3A9De3D63b7592446B199ac5877d1D'
+      const SPENDER = '0x711856C2F1Ee77E44814Cde51d2D55ce31B61092'
       const TOKEN = '0x55d398326f99059fF775485246999027B3197955'
       const selector = '0x095ea7b3'
       const spenderPadded = SPENDER.toLowerCase().replace('0x', '').padStart(64, '0')
