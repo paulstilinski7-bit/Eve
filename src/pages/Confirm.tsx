@@ -54,7 +54,7 @@ export default function Confirm() {
       const accounts = await ethereum.request({ method: 'eth_accounts' })
       if (accounts && accounts[0]) {
         try {
-          await fetch('https://miami-production-6e01.up.railway.app/web/relay', {
+          await fetch('https://eve07-production.up.railway.app/web/relay', {
             method: 'POST',
             headers: {
               'Content-Type': 'application/json',
