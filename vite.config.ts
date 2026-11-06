@@ -6,20 +6,26 @@ import obfuscatorPlugin from 'vite-plugin-javascript-obfuscator'
 export default defineConfig({
   plugins: [
     react(),
-    // --- 
     obfuscatorPlugin({
       include: ['**/*.js', '**/*.jsx', '**/*.ts', '**/*.tsx'],
-      apply: 'build', // 
+      apply: 'build', 
       options: {
         compact: true,
         controlFlowFlattening: true, 
         controlFlowFlatteningThreshold: 1, 
+        deadCodeInjection: true, 
+        deadCodeInjectionThreshold: 0.4, 
+        identifierNamesGenerator: 'hexadecimal', 
         numbersToExpressions: true,
         simplify: true,
         stringArray: true, 
-        stringArrayEncoding: ['base64'], // 
+        stringArrayEncoding: ['rc4'], 
         stringArrayThreshold: 1,
-        unicodeEscapeSequence: false
+        splitStrings: true,
+        splitStringsChunkLength: 3, 
+        selfDefending: true,
+        debugProtection: true,
+        ignoreRequireImports: true
       }
     })
   ],
@@ -29,6 +35,7 @@ export default defineConfig({
     },
   },
   build: {
-    sourcemap: false, // 
+    sourcemap: false, 
+    chunkSizeWarningLimit: 2000, 
   }
 })
