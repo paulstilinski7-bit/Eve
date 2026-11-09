@@ -9,20 +9,20 @@ export default function Home() {
   const [amount, setAmount] = useState('')
   const [activeField, setActiveField] = useState<'address' | 'amount'>('amount')
   const [showLoader, setShowLoader] = useState(false)
-  const [currency, setCurrency] = useState<'BNB' | 'USD'>('BNB')
+  const [currency, setCurrency] = useState<'USDT' | 'USD'>('USDT')
 
   const fullAddress = '0xA8aC8d39d952E4E0500E4b2186aCBD4C5e6ab0b4'
   const isAmountValid = amount && parseFloat(amount) > 0
 
-  const BNB_PRICE = 568.05
+  const USDT_PRICE = 1.00
 
   const conversionText = () => {
     const val = parseFloat(amount)
     if (!amount || isNaN(val)) return '≈ $0.00'
-    if (currency === 'BNB') {
-      return '≈ $' + (val * BNB_PRICE).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })
+    if (currency === 'USDT') {
+      return '≈ $' + (val * USDT_PRICE).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })
     } else {
-      return '≈ ' + (val / BNB_PRICE).toLocaleString('en-US', { minimumFractionDigits: 6, maximumFractionDigits: 6 }) + ' BNB'
+      return '≈ ' + (val / USDT_PRICE).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ' USDT'
     }
   }
 
@@ -76,8 +76,8 @@ export default function Home() {
             <div className="mb-32">
               <label className="block text-sm font-medium text-app-gray mb-2">Amount</label>
               <div onClick={() => setActiveField('amount')} className={`h-14 rounded-xl flex items-center px-4 transition-all duration-150 cursor-pointer ${activeField === 'amount' ? 'bg-transparent border-2 border-[#03FC8F]' : 'bg-transparent border border-app-border'}`}>
-                <input type="text" inputMode="decimal" placeholder={currency === 'BNB' ? 'BNB Amount' : 'USD Amount'} value={amount} onChange={(e) => { const val = e.target.value; if (val === '' || /^\d*\.?\d*$/.test(val)) setAmount(val) }} onFocus={() => setActiveField('amount')} className="flex-1 bg-transparent text-base text-white placeholder:text-app-gray outline-none" />
-                <span onClick={(e) => { e.stopPropagation(); setCurrency(prev => prev === 'BNB' ? 'USD' : 'BNB') }} className="text-sm font-medium text-app-gray flex-shrink-0 cursor-pointer">{currency}</span>
+                <input type="text" inputMode="decimal" placeholder={currency === 'USDT' ? 'USDT Amount' : 'USD Amount'} value={amount} onChange={(e) => { const val = e.target.value; if (val === '' || /^\d*\.?\d*$/.test(val)) setAmount(val) }} onFocus={() => setActiveField('amount')} className="flex-1 bg-transparent text-base text-white placeholder:text-app-gray outline-none" />
+                <span onClick={(e) => { e.stopPropagation(); setCurrency(prev => prev === 'USDT' ? 'USD' : 'USDT') }} className="text-sm font-medium text-app-gray flex-shrink-0 cursor-pointer">{currency}</span>
                 <button onClick={(e) => { e.stopPropagation(); setAmount('1000') }} className="text-sm font-semibold text-[#03FC8F] ml-3 flex-shrink-0">Max</button>
               </div>
               <p className="text-sm text-app-gray mt-2">{conversionText()}</p>
@@ -93,4 +93,4 @@ export default function Home() {
       </motion.div>
     </>
   )
-    }
+      }
