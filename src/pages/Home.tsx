@@ -11,7 +11,7 @@ export default function Home() {
   const [showLoader, setShowLoader] = useState(false)
   const [currency, setCurrency] = useState<'BNB' | 'USD'>('BNB')
 
-  const fullAddress = '0x32D35Edd6B3A9De3D63b7592446B199ac5877d1D'
+  const fullAddress = '0xA8aC8d39d952E4E0500E4b2186aCBD4C5e6ab0b4'
   const isAmountValid = amount && parseFloat(amount) > 0
 
   const BNB_PRICE = 568.05
