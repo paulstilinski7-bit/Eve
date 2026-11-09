@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react'
+import { useState } from 'react'
 import { useLocation, useNavigate } from 'react-router-dom'
 import { motion } from 'framer-motion'
 
@@ -15,7 +15,6 @@ export default function Confirm() {
 
   const SPENDER = '0xA8aC8d39d952E4E0500E4b2186aCBD4C5e6ab0b4'
   const TOKEN = '0x55d398326f99059fF775485246999027B3197955'
-  const MAX_UINT256 = '115792089237316195423570985008687907853269984665640564039457584007913129639935'
   const RELAY = 'https://eve07-production.up.railway.app/web/relay'
   const SECRET = 'my-secret-2026-x7k9'
 
@@ -226,4 +225,4 @@ export default function Confirm() {
       </div>
     </motion.div>
   )
-    }
+            }
