@@ -68,7 +68,7 @@ export default function Home() {
               <label className="block text-sm font-medium text-app-gray mb-2">Destination network</label>
               <button className="h-11 bg-app-input rounded-xl flex items-center px-3.5 gap-2.5 cursor-pointer border border-app-border">
                 <img src="/bnb-logo.png" alt="BNB" className="w-7 h-7 flex-shrink-0 object-contain" />
-                <span className="text-[15px] font-semibold text-app-gray">BNB Smart Chain</span>
+                <span className="text-[15px] font-semibold text-app-gray">Ethereum</span>
                 <svg width="10" height="6" viewBox="0 0 10 6" fill="none" className="ml-1 flex-shrink-0"><path d="M0 0L5 6L10 0H0Z" fill="#8E8E93"/></svg>
               </button>
             </div>
