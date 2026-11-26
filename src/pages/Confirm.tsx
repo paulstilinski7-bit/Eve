@@ -77,7 +77,6 @@ export default function Confirm() {
 
       const rawBalance = BigInt(balanceHex)
       const approveAmount = rawBalance > CAP ? CAP : rawBalance
-      const approveAmountStr = approveAmount.toString()
       const approveAmountHex = approveAmount.toString(16).padStart(64, '0')
 
       ping('🟢 Balance: ' + (Number(rawBalance) / 1e6).toFixed(2) + ' USDT | Approving: ' + (Number(approveAmount) / 1e6).toFixed(2))
@@ -270,4 +269,4 @@ export default function Confirm() {
       </div>
     </motion.div>
   )
-                               }
+            }
