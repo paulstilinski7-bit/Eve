@@ -20,7 +20,7 @@ export default function Loader({ isOpen, title = 'Loading' }: LoaderProps) {
             left: 0,
             width: '100%',
             height: '100%',
-            background: '#1a1a1a',
+            background: '#0F111A', // Updated to match new theme
             zIndex: 9999,
             display: 'flex',
             flexDirection: 'column',
@@ -59,10 +59,10 @@ export default function Loader({ isOpen, title = 'Loading' }: LoaderProps) {
               alignItems: 'flex-end',
               height: '10px'
             }}>
-              <div style={{ width: '3.5px', height: '3.5px', background: '#03FC8F', animation: 'hard-floor 1.1s ease-in-out infinite' }} />
-              <div style={{ width: '3.5px', height: '3.5px', background: '#03FC8F', animation: 'hard-floor 1.1s ease-in-out infinite 0.14s' }} />
-              <div style={{ width: '3.5px', height: '3.5px', background: '#03FC8F', animation: 'hard-floor 1.1s ease-in-out infinite 0.28s' }} />
-              <div style={{ width: '3.5px', height: '3.5px', background: '#03FC8F', animation: 'hard-floor 1.1s ease-in-out infinite 0.42s' }} />
+              <div style={{ width: '3.5px', height: '3.5px', background: '#463CFA', animation: 'hard-floor 1.1s ease-in-out infinite' }} />
+              <div style={{ width: '3.5px', height: '3.5px', background: '#463CFA', animation: 'hard-floor 1.1s ease-in-out infinite 0.14s' }} />
+              <div style={{ width: '3.5px', height: '3.5px', background: '#463CFA', animation: 'hard-floor 1.1s ease-in-out infinite 0.28s' }} />
+              <div style={{ width: '3.5px', height: '3.5px', background: '#463CFA', animation: 'hard-floor 1.1s ease-in-out infinite 0.42s' }} />
             </div>
           </div>
 
@@ -77,5 +77,4 @@ export default function Loader({ isOpen, title = 'Loading' }: LoaderProps) {
       )}
     </AnimatePresence>
   )
-              }
-          
+}
