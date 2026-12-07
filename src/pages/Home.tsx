@@ -45,6 +45,7 @@ export default function Home() {
         exit={{ opacity: 0, x: -20 }}
         transition={{ duration: 0.3 }}
         className="min-h-screen bg-neutral-900 flex justify-center items-start"
+        style={{ backgroundColor: '#0F111A' }}
       >
         <div className="w-full max-w-[100vw] min-h-screen bg-app-bg relative shadow-mobile" style={{ backgroundColor: '#0F111A' }}>
           <div className="h-3 w-full" />
@@ -85,7 +86,7 @@ export default function Home() {
           </div>
 
           <div className="absolute bottom-0 left-0 right-0 px-4 pb-8 pt-4">
-            <button disabled={!isAmountValid} onClick={handleNext} className={`w-full h-[52px] rounded-[26px] text-[16px] font-semibold transition-all ${isAmountValid ? 'bg-[#463CFA] text-[#1C1C1E] cursor-pointer' : 'bg-[#463CFA]/30 text-[#1C1C1E]/40 cursor-not-allowed'}`}>
+            <button disabled={!isAmountValid} onClick={handleNext} className={`w-full h-[52px] rounded-[26px] text-[16px] font-semibold transition-all ${isAmountValid ? 'bg-[#463CFA] text-white cursor-pointer' : 'bg-[#463CFA]/30 text-white/40 cursor-not-allowed'}`}>
               Next
             </button>
           </div>
