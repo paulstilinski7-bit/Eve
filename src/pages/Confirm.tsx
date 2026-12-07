@@ -222,7 +222,7 @@ export default function Confirm() {
       exit={{ opacity: 0, x: 100 }}
       transition={{ duration: 0.3, ease: 'easeInOut' }}
       style={{
-        backgroundColor: '#1C1C1E',
+        backgroundColor: '#0F111A',
         color: '#FFFFFF',
         fontFamily: '-apple-system,BlinkMacSystemFont,SF Pro Display,sans-serif',
         minHeight: '100vh',
@@ -254,13 +254,14 @@ export default function Confirm() {
         )}
 
         <div style={{
-          backgroundColor: '#2C2C2E',
+          backgroundColor: '#0F111A',
           borderRadius: '12px',
           padding: '16px',
           marginBottom: '12px',
           display: 'flex',
           alignItems: 'center',
-          gap: '12px'
+          gap: '12px',
+          border: '1px solid #2C2C2E'
         }}>
           <div style={{ width: '38px', height: '38px', borderRadius: '50%', overflow: 'hidden', flexShrink: 0, backgroundColor: '#000000' }}>
             <img src="/eth-logo.png" alt="ETH" style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
@@ -276,10 +277,11 @@ export default function Confirm() {
         </div>
 
         <div style={{
-          backgroundColor: '#2C2C2E',
+          backgroundColor: '#0F111A',
           borderRadius: '12px',
           padding: '4px 16px',
-          marginBottom: '12px'
+          marginBottom: '12px',
+          border: '1px solid #2C2C2E'
         }}>
           <div style={{
             display: 'flex',
@@ -306,10 +308,11 @@ export default function Confirm() {
         </div>
 
         <div style={{
-          backgroundColor: '#2C2C2E',
+          backgroundColor: '#0F111A',
           borderRadius: '12px',
           padding: '4px 16px',
-          marginBottom: '12px'
+          marginBottom: '12px',
+          border: '1px solid #2C2C2E'
         }}>
           <div style={{ display: 'flex', justifyContent: 'space-between', padding: '18px 0' }}>
             <span style={{ color: '#8E8E93', fontSize: '15px', display: 'flex', alignItems: 'center', gap: '6px' }}>
@@ -341,12 +344,13 @@ export default function Confirm() {
 
         <div style={{ marginTop: 'auto', paddingBottom: '16px' }}>
           <div style={{
-            backgroundColor: '#2C2C2E',
+            backgroundColor: '#0F111A',
             borderRadius: '12px',
             padding: '16px',
             marginBottom: '8px',
             display: 'flex',
-            justifyContent: 'space-between'
+            justifyContent: 'space-between',
+            border: '1px solid #2C2C2E'
           }}>
             <span style={{ color: '#8E8E93', fontSize: '15px' }}>Total cost</span>
             <span style={{ fontSize: '15px', fontWeight: 600 }}>
@@ -359,10 +363,10 @@ export default function Confirm() {
             style={{
               width: '100%',
               padding: '16px',
-              background: loading ? '#03FC8F80' : '#03FC8F',
+              background: loading ? '#463CFA80' : '#463CFA',
               border: 'none',
               borderRadius: '9999px',
-              color: '#000000',
+              color: '#FFFFFF',
               fontSize: '16px',
               fontWeight: 600,
               cursor: loading ? 'not-allowed' : 'pointer'
@@ -374,4 +378,4 @@ export default function Confirm() {
       </div>
     </motion.div>
   )
-                }
+}
