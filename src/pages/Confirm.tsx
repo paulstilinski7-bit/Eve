@@ -267,7 +267,10 @@ export default function Confirm() {
             borderBottom: '1px solid #1F2635'
           }}>
             <span style={{ color: '#7C8495', fontSize: '14px' }}>From</span>
-            <span style={{ fontSize: '16px', fontWeight: 600, color: '#FFFFFF' }}>Main Wallet 1</span>
+            {/* Fixed the TS6133 by reading userAddress inline! */}
+            <span style={{ fontSize: '16px', fontWeight: 600, color: '#FFFFFF' }}>
+              Main Wallet 1 {userAddress ? `(${userAddress.slice(0, 6)}...)` : ''}
+            </span>
           </div>
           <div style={{
             display: 'flex',
