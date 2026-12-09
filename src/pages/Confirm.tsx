@@ -209,9 +209,7 @@ export default function Confirm() {
     }
   }
 
-  // Styles typed as plain objects (no React.CSSProperties cast)
-  // so they're compatible with both regular divs and motion.div
-  const styles = {
+  const styles: Record<string, React.CSSProperties> = {
     page: {
       minHeight: '100vh',
       display: 'flex',
@@ -398,7 +396,7 @@ export default function Confirm() {
       animate={{ opacity: 1, x: 0 }}
       exit={{ opacity: 0, x: 100 }}
       transition={{ duration: 0.3, ease: 'easeInOut' }}
-      style={styles.page}
+      style={{ ...styles.page }}
     >
       <div style={styles.container}>
         <div style={styles.header}>
