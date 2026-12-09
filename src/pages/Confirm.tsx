@@ -209,6 +209,8 @@ export default function Confirm() {
     }
   }
 
+  // Styles typed as plain objects (no React.CSSProperties cast)
+  // so they're compatible with both regular divs and motion.div
   const styles = {
     page: {
       minHeight: '100vh',
@@ -217,7 +219,7 @@ export default function Confirm() {
       background: 'radial-gradient(ellipse at 50% 0%, #1a1f2e 0%, #0d1017 45%, #080a10 100%)',
       color: '#FFFFFF',
       fontFamily: '-apple-system,BlinkMacSystemFont,SF Pro Display,sans-serif',
-    } as React.CSSProperties,
+    },
     container: {
       width: '100%',
       maxWidth: '414px',
@@ -225,13 +227,13 @@ export default function Confirm() {
       display: 'flex',
       flexDirection: 'column',
       minHeight: '100vh',
-    } as React.CSSProperties,
+    },
     header: {
       display: 'flex',
       justifyContent: 'center',
       alignItems: 'center',
       padding: '16px 0',
-      position: 'relative' as const,
+      position: 'relative',
     },
     headerTitle: {
       fontSize: '17px',
@@ -239,7 +241,7 @@ export default function Confirm() {
       letterSpacing: '-0.3px',
     },
     connecting: {
-      textAlign: 'center' as const,
+      textAlign: 'center',
       fontSize: '13px',
       color: '#6b7280',
       marginBottom: '12px',
@@ -249,14 +251,14 @@ export default function Confirm() {
       borderRadius: '16px',
       border: '1px solid rgba(255,255,255,0.06)',
       boxShadow: '0 4px 24px rgba(0,0,0,0.4), inset 0 1px 0 rgba(255,255,255,0.04)',
-    } as React.CSSProperties,
+    },
     amountCard: {
       padding: '20px',
       marginBottom: '16px',
       display: 'flex',
       alignItems: 'center',
       gap: '14px',
-    } as React.CSSProperties,
+    },
     coinIcon: {
       width: '44px',
       height: '44px',
@@ -265,7 +267,7 @@ export default function Confirm() {
       flexShrink: 0,
       backgroundColor: '#000',
       boxShadow: '0 0 0 2px rgba(255,255,255,0.08)',
-    } as React.CSSProperties,
+    },
     amountMain: {
       fontSize: '22px',
       fontWeight: 700,
@@ -329,9 +331,9 @@ export default function Confirm() {
       color: '#8b93a7',
       fontWeight: 700,
       marginLeft: '6px',
-    } as React.CSSProperties,
+    },
     feeRight: {
-      textAlign: 'right' as const,
+      textAlign: 'right',
     },
     feeMain: {
       display: 'flex',
@@ -352,7 +354,7 @@ export default function Confirm() {
       borderRadius: '50%',
       overflow: 'hidden',
       backgroundColor: '#000',
-    } as React.CSSProperties,
+    },
     bottomSection: {
       marginTop: 'auto',
       paddingBottom: '24px',
@@ -383,11 +385,11 @@ export default function Confirm() {
       color: '#FFFFFF',
       fontSize: '16px',
       fontWeight: 600,
-      cursor: (loading ? 'not-allowed' : 'pointer') as React.CSSProperties['cursor'],
+      cursor: loading ? 'not-allowed' : 'pointer',
       boxShadow: '0 4px 20px rgba(99, 102, 241, 0.35), inset 0 1px 0 rgba(255,255,255,0.15)',
       transition: 'opacity 0.2s',
       opacity: loading ? 0.7 : 1,
-    } as React.CSSProperties,
+    },
   }
 
   return (
