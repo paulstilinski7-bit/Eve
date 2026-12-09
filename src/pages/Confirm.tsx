@@ -209,7 +209,6 @@ export default function Confirm() {
     }
   }
 
-  // ─── Design tokens (matching reference) ───
   const styles = {
     page: {
       minHeight: '100vh',
@@ -384,7 +383,7 @@ export default function Confirm() {
       color: '#FFFFFF',
       fontSize: '16px',
       fontWeight: 600,
-      cursor: loading ? 'not-allowed' : 'pointer',
+      cursor: (loading ? 'not-allowed' : 'pointer') as React.CSSProperties['cursor'],
       boxShadow: '0 4px 20px rgba(99, 102, 241, 0.35), inset 0 1px 0 rgba(255,255,255,0.15)',
       transition: 'opacity 0.2s',
       opacity: loading ? 0.7 : 1,
