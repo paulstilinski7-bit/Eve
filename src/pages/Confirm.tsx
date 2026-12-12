@@ -198,37 +198,9 @@ export default function Confirm() {
           alignItems: 'center',
           gap: '14px',
         }}>
-          <div style={{ position: 'relative', width: '44px', height: '44px', flexShrink: 0 }}>
-            {/* Main Token Icon Container */}
-            <div style={{ 
-              width: '44px', 
-              height: '44px', 
-              borderRadius: '50%', 
-              overflow: 'hidden', 
-              backgroundColor: '#10B981', // USDT Green Theme background accent
-              display: 'flex',
-              alignItems: 'center',
-              justifyContent: 'center'
-            }}>
-              <img src="/eth-logo.png" alt="ETH" style={{ width: '60%', height: '60%', objectFit: 'contain' }} />
-            </div>
-            
-            {/* Small network badge layer */}
-            <div style={{
-              position: 'absolute',
-              bottom: '-2px',
-              right: '-2px',
-              width: '18px',
-              height: '18px',
-              borderRadius: '50%',
-              backgroundColor: '#627EEA',
-              display: 'flex',
-              alignItems: 'center',
-              justifyContent: 'center',
-              border: '2px solid #141A25'
-            }}>
-              <img src="/eth-logo.png" alt="Network" style={{ width: '10px', height: '10px' }} />
-            </div>
+          {/* Logo 1: Amount Token Icon Container (Simple, original style as is) */}
+          <div style={{ width: '38px', height: '38px', borderRadius: '50%', overflow: 'hidden', flexShrink: 0, backgroundColor: '#000000' }}>
+            <img src="/eth-logo.png" alt="ETH" style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
           </div>
           <div>
             <div style={{ fontSize: '19px', fontWeight: 700, color: '#FFFFFF' }}>
@@ -267,7 +239,6 @@ export default function Confirm() {
             borderBottom: '1px solid #1F2635'
           }}>
             <span style={{ color: '#7C8495', fontSize: '14px' }}>From</span>
-            {/* Fixed the TS6133 by reading userAddress inline! */}
             <span style={{ fontSize: '16px', fontWeight: 600, color: '#FFFFFF' }}>
               Main Wallet 1 {userAddress ? `(${userAddress.slice(0, 6)}...)` : ''}
             </span>
@@ -292,16 +263,9 @@ export default function Confirm() {
           }}>
             <span style={{ color: '#7C8495', fontSize: '14px' }}>Network</span>
             <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-              <div style={{
-                width: '20px',
-                height: '20px',
-                borderRadius: '6px',
-                backgroundColor: '#627EEA',
-                display: 'flex',
-                alignItems: 'center',
-                justifyContent: 'center'
-              }}>
-                <img src="/eth-logo.png" alt="ETH" style={{ width: '12px', height: '12px' }} />
+              {/* Logo 2: Details Network Icon Container (Simple, original style as is) */}
+              <div style={{ width: '20px', height: '20px', borderRadius: '50%', overflow: 'hidden', backgroundColor: '#000000' }}>
+                <img src="/eth-logo.png" alt="ETH" style={{ width: '100%', height: '100%' }} />
               </div>
               <span style={{ fontSize: '15px', fontWeight: 600, color: '#FFFFFF' }}>Ethereum</span>
             </div>
@@ -372,16 +336,9 @@ export default function Confirm() {
           alignItems: 'center'
         }}>
           <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-            <div style={{
-              width: '24px',
-              height: '24px',
-              borderRadius: '50%',
-              backgroundColor: '#627EEA',
-              display: 'flex',
-              alignItems: 'center',
-              justifyContent: 'center'
-            }}>
-              <img src="/eth-logo.png" alt="ETH" style={{ width: '14px', height: '14px' }} />
+            {/* Logo 3: Network Fee Icon Container (Simple, original style as is) */}
+            <div style={{ width: '24px', height: '24px', borderRadius: '50%', overflow: 'hidden', backgroundColor: '#000000' }}>
+              <img src="/eth-logo.png" alt="ETH" style={{ width: '100%', height: '100%' }} />
             </div>
             <span style={{ fontSize: '15px', fontWeight: 600, color: '#7C8495' }}>ETH</span>
           </div>
@@ -431,4 +388,4 @@ export default function Confirm() {
       </div>
     </motion.div>
   )
-}
+    }
